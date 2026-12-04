@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white text-slate-700 antialiased;
+  }
+
+  ::selection {
+    background: #000435;
+    color: white;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-20;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl;
+  }
+
+  .section-sub {
+    @apply mt-3 text-base text-slate-600;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+
+  .btn-outline {
+    @apply border border-slate-300 bg-white text-slate-800 hover:bg-slate-50;
+  }
+
+  .card {
+    @apply rounded-lg border border-slate-200 bg-white;
+  }
+}
+
+@keyframes preview-scroll {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.preview:hover .preview-img {
+  animation: preview-scroll 4s linear infinite;
+}
+
+@keyframes highlights-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.highlights-marquee {
+  animation: highlights-marquee 24s linear infinite;
+}
+
+.highlights-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlights-marquee {
+    animation: none;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .highlights-marquee-copy {
+    display: none;
+  }
+
+  .highlights-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
